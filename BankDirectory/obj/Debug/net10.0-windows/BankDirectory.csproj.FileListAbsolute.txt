@@ -1,0 +1,17 @@
+C:\Users\glebb\OneDrive\Рабочий стол\Новая папка\BankDirectory\BankDirectory\bin\Debug\net10.0-windows\BankDirectory.exe
+C:\Users\glebb\OneDrive\Рабочий стол\Новая папка\BankDirectory\BankDirectory\bin\Debug\net10.0-windows\BankDirectory.deps.json
+C:\Users\glebb\OneDrive\Рабочий стол\Новая папка\BankDirectory\BankDirectory\bin\Debug\net10.0-windows\BankDirectory.runtimeconfig.json
+C:\Users\glebb\OneDrive\Рабочий стол\Новая папка\BankDirectory\BankDirectory\bin\Debug\net10.0-windows\BankDirectory.dll
+C:\Users\glebb\OneDrive\Рабочий стол\Новая папка\BankDirectory\BankDirectory\bin\Debug\net10.0-windows\BankDirectory.pdb
+C:\Users\glebb\OneDrive\Рабочий стол\Новая папка\BankDirectory\BankDirectory\obj\Debug\net10.0-windows\BankDirectory.Form1.resources
+C:\Users\glebb\OneDrive\Рабочий стол\Новая папка\BankDirectory\BankDirectory\obj\Debug\net10.0-windows\BankDirectory.csproj.GenerateResource.cache
+C:\Users\glebb\OneDrive\Рабочий стол\Новая папка\BankDirectory\BankDirectory\obj\Debug\net10.0-windows\BankDirectory.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\glebb\OneDrive\Рабочий стол\Новая папка\BankDirectory\BankDirectory\obj\Debug\net10.0-windows\BankDirectory.AssemblyInfoInputs.cache
+C:\Users\glebb\OneDrive\Рабочий стол\Новая папка\BankDirectory\BankDirectory\obj\Debug\net10.0-windows\BankDirectory.AssemblyInfo.cs
+C:\Users\glebb\OneDrive\Рабочий стол\Новая папка\BankDirectory\BankDirectory\obj\Debug\net10.0-windows\BankDirectory.csproj.CoreCompileInputs.cache
+C:\Users\glebb\OneDrive\Рабочий стол\Новая папка\BankDirectory\BankDirectory\obj\Debug\net10.0-windows\BankDirectory.sourcelink.json
+C:\Users\glebb\OneDrive\Рабочий стол\Новая папка\BankDirectory\BankDirectory\obj\Debug\net10.0-windows\BankDirectory.dll
+C:\Users\glebb\OneDrive\Рабочий стол\Новая папка\BankDirectory\BankDirectory\obj\Debug\net10.0-windows\refint\BankDirectory.dll
+C:\Users\glebb\OneDrive\Рабочий стол\Новая папка\BankDirectory\BankDirectory\obj\Debug\net10.0-windows\BankDirectory.pdb
+C:\Users\glebb\OneDrive\Рабочий стол\Новая папка\BankDirectory\BankDirectory\obj\Debug\net10.0-windows\BankDirectory.genruntimeconfig.cache
+C:\Users\glebb\OneDrive\Рабочий стол\Новая папка\BankDirectory\BankDirectory\obj\Debug\net10.0-windows\ref\BankDirectory.dll
