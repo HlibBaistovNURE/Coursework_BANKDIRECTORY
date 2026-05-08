@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Windows.Forms;
+
 
 namespace BankDirectory
 {
@@ -14,11 +16,20 @@ namespace BankDirectory
         private int nextClientId = 1;
 
         private TabControl tabs;
+        // Вкладка "Банки"
+        private DataGridView tableBanks;
+        private TextBox txtBankName;
+        private TextBox txtBankAddress;
+        private TextBox txtBankOwnership;
+        private ComboBox cmbBankStatus;
+        private TextBox txtDepositRate;
+        private TextBox txtCreditRate;
 
         public Form1()
         {
             InitializeComponent();
             CreateInterface();
+            ShowBanks(banks);
         }
 
         private void CreateInterface()
@@ -40,12 +51,7 @@ namespace BankDirectory
             tabs.TabPages.Add(tabClients);
             tabs.TabPages.Add(tabCalculations);
 
-            Label lblBanks = new Label();
-            lblBanks.Text = "Вкладка для роботи з банками";
-            lblBanks.Left = 30;
-            lblBanks.Top = 30;
-            lblBanks.Width = 300;
-            tabBanks.Controls.Add(lblBanks);
+            CreateBanksTab(tabBanks);
 
             Label lblClients = new Label();
             lblClients.Text = "Вкладка для роботи з клієнтами";
@@ -60,6 +66,308 @@ namespace BankDirectory
             lblCalculations.Top = 30;
             lblCalculations.Width = 350;
             tabCalculations.Controls.Add(lblCalculations);
+        }
+        private void CreateBanksTab(TabPage page)
+        {
+            Label lblName = new Label();
+            lblName.Text = "Назва банку:";
+            lblName.Left = 20;
+            lblName.Top = 25;
+            lblName.Width = 130;
+            page.Controls.Add(lblName);
+
+            txtBankName = new TextBox();
+            txtBankName.Left = 160;
+            txtBankName.Top = 22;
+            txtBankName.Width = 220;
+            page.Controls.Add(txtBankName);
+
+            Label lblAddress = new Label();
+            lblAddress.Text = "Адреса:";
+            lblAddress.Left = 20;
+            lblAddress.Top = 60;
+            lblAddress.Width = 130;
+            page.Controls.Add(lblAddress);
+
+            txtBankAddress = new TextBox();
+            txtBankAddress.Left = 160;
+            txtBankAddress.Top = 57;
+            txtBankAddress.Width = 220;
+            page.Controls.Add(txtBankAddress);
+
+            Label lblOwnership = new Label();
+            lblOwnership.Text = "Форма власності:";
+            lblOwnership.Left = 20;
+            lblOwnership.Top = 95;
+            lblOwnership.Width = 130;
+            page.Controls.Add(lblOwnership);
+
+            txtBankOwnership = new TextBox();
+            txtBankOwnership.Left = 160;
+            txtBankOwnership.Top = 92;
+            txtBankOwnership.Width = 220;
+            page.Controls.Add(txtBankOwnership);
+
+            Label lblStatus = new Label();
+            lblStatus.Text = "Статус:";
+            lblStatus.Left = 20;
+            lblStatus.Top = 130;
+            lblStatus.Width = 130;
+            page.Controls.Add(lblStatus);
+
+            cmbBankStatus = new ComboBox();
+            cmbBankStatus.Left = 160;
+            cmbBankStatus.Top = 127;
+            cmbBankStatus.Width = 220;
+            cmbBankStatus.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbBankStatus.Items.AddRange(new string[] { "Активний", "Неактивний" });
+            cmbBankStatus.SelectedIndex = 0;
+            page.Controls.Add(cmbBankStatus);
+
+            Label lblDeposit = new Label();
+            lblDeposit.Text = "Депозитна ставка, %:";
+            lblDeposit.Left = 20;
+            lblDeposit.Top = 165;
+            lblDeposit.Width = 130;
+            page.Controls.Add(lblDeposit);
+
+            txtDepositRate = new TextBox();
+            txtDepositRate.Left = 160;
+            txtDepositRate.Top = 162;
+            txtDepositRate.Width = 220;
+            page.Controls.Add(txtDepositRate);
+
+            Label lblCredit = new Label();
+            lblCredit.Text = "Кредитна ставка, %:";
+            lblCredit.Left = 20;
+            lblCredit.Top = 200;
+            lblCredit.Width = 130;
+            page.Controls.Add(lblCredit);
+
+            txtCreditRate = new TextBox();
+            txtCreditRate.Left = 160;
+            txtCreditRate.Top = 197;
+            txtCreditRate.Width = 220;
+            page.Controls.Add(txtCreditRate);
+
+            Button btnAddBank = new Button();
+            btnAddBank.Text = "Додати";
+            btnAddBank.Left = 20;
+            btnAddBank.Top = 245;
+            btnAddBank.Width = 110;
+            btnAddBank.Click += BtnAddBank_Click;
+            page.Controls.Add(btnAddBank);
+
+            Button btnEditBank = new Button();
+            btnEditBank.Text = "Редагувати";
+            btnEditBank.Left = 140;
+            btnEditBank.Top = 245;
+            btnEditBank.Width = 110;
+            btnEditBank.Click += BtnEditBank_Click;
+            page.Controls.Add(btnEditBank);
+
+            Button btnDeleteBank = new Button();
+            btnDeleteBank.Text = "Видалити";
+            btnDeleteBank.Left = 260;
+            btnDeleteBank.Top = 245;
+            btnDeleteBank.Width = 110;
+            btnDeleteBank.Click += BtnDeleteBank_Click;
+            page.Controls.Add(btnDeleteBank);
+
+            Button btnClearBank = new Button();
+            btnClearBank.Text = "Очистити";
+            btnClearBank.Left = 380;
+            btnClearBank.Top = 245;
+            btnClearBank.Width = 110;
+            btnClearBank.Click += BtnClearBank_Click;
+            page.Controls.Add(btnClearBank);
+
+            tableBanks = new DataGridView();
+            tableBanks.Left = 20;
+            tableBanks.Top = 310;
+            tableBanks.Width = 1080;
+            tableBanks.Height = 300;
+            tableBanks.ReadOnly = true;
+            tableBanks.AllowUserToAddRows = false;
+            tableBanks.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            tableBanks.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            tableBanks.CellClick += TableBanks_CellClick;
+            page.Controls.Add(tableBanks);
+        }
+        private void ShowBanks(List<Bank> list)
+        {
+            tableBanks.DataSource = null;
+
+            tableBanks.DataSource = list.Select(b => new
+            {
+                Id = b.Id,
+                Назва = b.Name,
+                Адреса = b.Address,
+                Власність = b.Ownership,
+                Статус = b.Status,
+                Депозит = b.DepositRate,
+                Кредит = b.CreditRate
+            }).ToList();
+
+            if (tableBanks.Columns["Id"] != null)
+            {
+                tableBanks.Columns["Id"].Visible = false;
+            }
+        }
+
+        private bool ReadBankFromFields(out Bank bank)
+        {
+            bank = null;
+
+            string name = txtBankName.Text;
+            string address = txtBankAddress.Text;
+            string ownership = txtBankOwnership.Text;
+            string status = cmbBankStatus.Text;
+
+            if (name == "" || address == "" || ownership == "")
+            {
+                MessageBox.Show("Заповніть назву, адресу та форму власності банку.");
+                return false;
+            }
+
+            if (!double.TryParse(txtDepositRate.Text, out double depositRate))
+            {
+                MessageBox.Show("Некоректно введена депозитна ставка.");
+                return false;
+            }
+
+            if (!double.TryParse(txtCreditRate.Text, out double creditRate))
+            {
+                MessageBox.Show("Некоректно введена кредитна ставка.");
+                return false;
+            }
+
+            bank = new Bank(0, name, address, ownership, status, depositRate, creditRate);
+            return true;
+        }
+
+        private int GetSelectedBankId()
+        {
+            if (tableBanks.CurrentRow == null)
+            {
+                return -1;
+            }
+
+            return Convert.ToInt32(tableBanks.CurrentRow.Cells["Id"].Value);
+        }
+
+        private void ClearBankFields()
+        {
+            txtBankName.Clear();
+            txtBankAddress.Clear();
+            txtBankOwnership.Clear();
+            txtDepositRate.Clear();
+            txtCreditRate.Clear();
+            cmbBankStatus.SelectedIndex = 0;
+        }
+        private void BtnAddBank_Click(object sender, EventArgs e)
+        {
+            if (!ReadBankFromFields(out Bank bank))
+            {
+                return;
+            }
+
+            bank.Id = nextBankId++;
+            banks.Add(bank);
+
+            ShowBanks(banks);
+            ClearBankFields();
+
+            MessageBox.Show("Банк додано.");
+        }
+
+        private void BtnEditBank_Click(object sender, EventArgs e)
+        {
+            int id = GetSelectedBankId();
+
+            if (id == -1)
+            {
+                MessageBox.Show("Оберіть банк у таблиці.");
+                return;
+            }
+
+            Bank oldBank = banks.FirstOrDefault(b => b.Id == id);
+
+            if (oldBank == null)
+            {
+                return;
+            }
+
+            if (!ReadBankFromFields(out Bank newBank))
+            {
+                return;
+            }
+
+            oldBank.Name = newBank.Name;
+            oldBank.Address = newBank.Address;
+            oldBank.Ownership = newBank.Ownership;
+            oldBank.Status = newBank.Status;
+            oldBank.DepositRate = newBank.DepositRate;
+            oldBank.CreditRate = newBank.CreditRate;
+
+            ShowBanks(banks);
+
+            MessageBox.Show("Дані банку змінено.");
+        }
+
+        private void BtnDeleteBank_Click(object sender, EventArgs e)
+        {
+            int id = GetSelectedBankId();
+
+            if (id == -1)
+            {
+                MessageBox.Show("Оберіть банк у таблиці.");
+                return;
+            }
+
+            Bank bank = banks.FirstOrDefault(b => b.Id == id);
+
+            if (bank == null)
+            {
+                return;
+            }
+
+            banks.Remove(bank);
+            clientBanks.RemoveAll(cb => cb.BankId == id);
+
+            ShowBanks(banks);
+            ClearBankFields();
+
+            MessageBox.Show("Банк видалено.");
+        }
+
+        private void BtnClearBank_Click(object sender, EventArgs e)
+        {
+            ClearBankFields();
+        }
+
+        private void TableBanks_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            int id = GetSelectedBankId();
+
+            if (id == -1)
+            {
+                return;
+            }
+
+            Bank bank = banks.FirstOrDefault(b => b.Id == id);
+
+            if (bank == null)
+            {
+                return;
+            }
+
+            txtBankName.Text = bank.Name;
+            txtBankAddress.Text = bank.Address;
+            txtBankOwnership.Text = bank.Ownership;
+            cmbBankStatus.Text = bank.Status;
+            txtDepositRate.Text = bank.DepositRate.ToString();
+            txtCreditRate.Text = bank.CreditRate.ToString();
         }
     }
 }

@@ -7,12 +7,8 @@
       "RelativeMoniker": "D:0:0:{CE0C9FD8-022E-B44D-0F5F-8C02FDBFE127}|BankDirectory\\BankDirectory.csproj|solutionrelative:bankdirectory\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{CE0C9FD8-022E-B44D-0F5F-8C02FDBFE127}|BankDirectory\\BankDirectory.csproj|c:\\users\\glebb\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\bankdirectory\\bankdirectory\\models.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CE0C9FD8-022E-B44D-0F5F-8C02FDBFE127}|BankDirectory\\BankDirectory.csproj|solutionrelative:bankdirectory\\models.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CE0C9FD8-022E-B44D-0F5F-8C02FDBFE127}|BankDirectory\\BankDirectory.csproj|c:\\users\\glebb\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\bankdirectory\\bankdirectory\\form1.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}",
-      "RelativeMoniker": "D:0:0:{CE0C9FD8-022E-B44D-0F5F-8C02FDBFE127}|BankDirectory\\BankDirectory.csproj|solutionrelative:bankdirectory\\form1.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}"
+      "AbsoluteMoniker": "D:0:0:{CE0C9FD8-022E-B44D-0F5F-8C02FDBFE127}|BankDirectory\\BankDirectory.csproj|C:\\Users\\glebb\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\BankDirectory\\bankdirectory\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{CE0C9FD8-022E-B44D-0F5F-8C02FDBFE127}|BankDirectory\\BankDirectory.csproj|solutionrelative:bankdirectory\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
       "AbsoluteMoniker": "D:0:0:{CE0C9FD8-022E-B44D-0F5F-8C02FDBFE127}|BankDirectory\\BankDirectory.csproj|c:\\users\\glebb\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\bankdirectory\\bankdirectory\\form1.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -23,8 +19,12 @@
       "RelativeMoniker": "D:0:0:{CE0C9FD8-022E-B44D-0F5F-8C02FDBFE127}|BankDirectory\\BankDirectory.csproj|solutionrelative:bankdirectory\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{CE0C9FD8-022E-B44D-0F5F-8C02FDBFE127}|BankDirectory\\BankDirectory.csproj|c:\\users\\glebb\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\bankdirectory\\bankdirectory\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{CE0C9FD8-022E-B44D-0F5F-8C02FDBFE127}|BankDirectory\\BankDirectory.csproj|solutionrelative:bankdirectory\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{CE0C9FD8-022E-B44D-0F5F-8C02FDBFE127}|BankDirectory\\BankDirectory.csproj|c:\\users\\glebb\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\bankdirectory\\bankdirectory\\models.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CE0C9FD8-022E-B44D-0F5F-8C02FDBFE127}|BankDirectory\\BankDirectory.csproj|solutionrelative:bankdirectory\\models.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CE0C9FD8-022E-B44D-0F5F-8C02FDBFE127}|BankDirectory\\BankDirectory.csproj|c:\\users\\glebb\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\bankdirectory\\bankdirectory\\form1.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}",
+      "RelativeMoniker": "D:0:0:{CE0C9FD8-022E-B44D-0F5F-8C02FDBFE127}|BankDirectory\\BankDirectory.csproj|solutionrelative:bankdirectory\\form1.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}"
     }
   ],
   "DocumentGroupContainers": [
@@ -44,27 +44,27 @@
               "RelativeDocumentMoniker": "BankDirectory\\Form1.cs",
               "ToolTip": "C:\\Users\\glebb\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\BankDirectory\\BankDirectory\\Form1.cs",
               "RelativeToolTip": "BankDirectory\\Form1.cs",
-              "ViewState": "AgIAACIAAAAAAAAAAAAowEAAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB8AAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-05-29T17:44:10.127Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 4,
               "Title": "Models.cs",
               "DocumentMoniker": "C:\\Users\\glebb\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\BankDirectory\\BankDirectory\\Models.cs",
               "RelativeDocumentMoniker": "BankDirectory\\Models.cs",
               "ToolTip": "C:\\Users\\glebb\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\BankDirectory\\BankDirectory\\Models.cs",
               "RelativeToolTip": "BankDirectory\\Models.cs",
-              "ViewState": "AgIAABwAAAAAAAAAAAAQwEoAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEoAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-05-29T17:43:52.956Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 5,
               "Title": "Form1.resx",
               "DocumentMoniker": "C:\\Users\\glebb\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\BankDirectory\\BankDirectory\\Form1.resx",
               "RelativeDocumentMoniker": "BankDirectory\\Form1.resx",
@@ -76,20 +76,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 2,
               "Title": "Form1.Designer.cs",
               "DocumentMoniker": "C:\\Users\\glebb\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\BankDirectory\\BankDirectory\\Form1.Designer.cs",
               "RelativeDocumentMoniker": "BankDirectory\\Form1.Designer.cs",
               "ToolTip": "C:\\Users\\glebb\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\BankDirectory\\BankDirectory\\Form1.Designer.cs",
               "RelativeToolTip": "BankDirectory\\Form1.Designer.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-05-29T17:42:14.538Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 3,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\glebb\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\BankDirectory\\BankDirectory\\Program.cs",
               "RelativeDocumentMoniker": "BankDirectory\\Program.cs",
@@ -102,7 +102,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 1,
               "Title": "Form1.cs [\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440]",
               "DocumentMoniker": "C:\\Users\\glebb\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\BankDirectory\\BankDirectory\\Form1.cs",
               "RelativeDocumentMoniker": "BankDirectory\\Form1.cs",
