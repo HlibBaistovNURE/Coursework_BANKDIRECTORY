@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BankDirectory")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f834996da1f489821ee478dbf1867c43c7980b03")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9a982634ababc31f35472d7d753046e77f98ec72")]
 [assembly: System.Reflection.AssemblyProductAttribute("BankDirectory")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BankDirectory")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
