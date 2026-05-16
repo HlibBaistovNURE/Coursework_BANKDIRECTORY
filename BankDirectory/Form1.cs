@@ -24,6 +24,9 @@ namespace BankDirectory
         private ComboBox cmbBankStatus;
         private TextBox txtDepositRate;
         private TextBox txtCreditRate;
+        private TextBox txtBankSearch;
+        private ComboBox cmbBankFilter;
+
 
         // Вкладка "Клієнти"
         private DataGridView tableClients;
@@ -33,6 +36,8 @@ namespace BankDirectory
         private DataGridView tableClientBanks;
         private ComboBox cmbClientForBank;
         private ComboBox cmbBankForClient;
+        private TextBox txtClientSearchName;
+        private TextBox txtClientSearchPhone;
 
         // Вкладка "Розрахунки"
         private ComboBox cmbCalcClient;
@@ -43,6 +48,9 @@ namespace BankDirectory
         public Form1()
         {
             InitializeComponent();
+
+            AddTestData();
+
             CreateInterface();
         }
 
@@ -159,6 +167,64 @@ namespace BankDirectory
             btnClearClient.Click += BtnClearClient_Click;
             page.Controls.Add(btnClearClient);
 
+            Label lblSearchName = new Label();
+            lblSearchName.Text = "Пошук за ПІБ:";
+            lblSearchName.Left = 20;
+            lblSearchName.Top = 180;
+            lblSearchName.Width = 130;
+            page.Controls.Add(lblSearchName);
+
+            txtClientSearchName = new TextBox();
+            txtClientSearchName.Left = 160;
+            txtClientSearchName.Top = 177;
+            txtClientSearchName.Width = 240;
+            page.Controls.Add(txtClientSearchName);
+
+            Button btnSearchClientName = new Button();
+            btnSearchClientName.Text = "Пошук";
+            btnSearchClientName.Left = 410;
+            btnSearchClientName.Top = 175;
+            btnSearchClientName.Width = 90;
+            btnSearchClientName.Click += BtnSearchClientName_Click;
+            page.Controls.Add(btnSearchClientName);
+
+            Label lblSearchPhone = new Label();
+            lblSearchPhone.Text = "Пошук за телефоном:";
+            lblSearchPhone.Left = 20;
+            lblSearchPhone.Top = 215;
+            lblSearchPhone.Width = 140;
+            page.Controls.Add(lblSearchPhone);
+
+            txtClientSearchPhone = new TextBox();
+            txtClientSearchPhone.Left = 160;
+            txtClientSearchPhone.Top = 212;
+            txtClientSearchPhone.Width = 240;
+            page.Controls.Add(txtClientSearchPhone);
+
+            Button btnSearchClientPhone = new Button();
+            btnSearchClientPhone.Text = "Пошук";
+            btnSearchClientPhone.Left = 410;
+            btnSearchClientPhone.Top = 210;
+            btnSearchClientPhone.Width = 90;
+            btnSearchClientPhone.Click += BtnSearchClientPhone_Click;
+            page.Controls.Add(btnSearchClientPhone);
+
+            Button btnClientStatistics = new Button();
+            btnClientStatistics.Text = "Статистика";
+            btnClientStatistics.Left = 20;
+            btnClientStatistics.Top = 250;
+            btnClientStatistics.Width = 130;
+            btnClientStatistics.Click += BtnStatistics_Click;
+            page.Controls.Add(btnClientStatistics);
+
+            Button btnShowAllClients = new Button();
+            btnShowAllClients.Text = "Показати всіх";
+            btnShowAllClients.Left = 160;
+            btnShowAllClients.Top = 250;
+            btnShowAllClients.Width = 130;
+            btnShowAllClients.Click += BtnShowAllClients_Click;
+            page.Controls.Add(btnShowAllClients);
+
             Label lblLinkTitle = new Label();
             lblLinkTitle.Text = "Прив'язка клієнта до банку:";
             lblLinkTitle.Left = 560;
@@ -213,15 +279,15 @@ namespace BankDirectory
             Label lblClientsTable = new Label();
             lblClientsTable.Text = "Список клієнтів:";
             lblClientsTable.Left = 20;
-            lblClientsTable.Top = 200;
+            lblClientsTable.Top = 290;
             lblClientsTable.Width = 200;
             page.Controls.Add(lblClientsTable);
 
             tableClients = new DataGridView();
             tableClients.Left = 20;
-            tableClients.Top = 230;
+            tableClients.Top = 320;
             tableClients.Width = 500;
-            tableClients.Height = 360;
+            tableClients.Height = 270;
             tableClients.ReadOnly = true;
             tableClients.AllowUserToAddRows = false;
             tableClients.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
@@ -233,15 +299,15 @@ namespace BankDirectory
             Label lblLinksTable = new Label();
             lblLinksTable.Text = "Банки, у яких обслуговуються клієнти:";
             lblLinksTable.Left = 560;
-            lblLinksTable.Top = 200;
+            lblLinksTable.Top = 290;
             lblLinksTable.Width = 350;
             page.Controls.Add(lblLinksTable);
 
             tableClientBanks = new DataGridView();
             tableClientBanks.Left = 560;
-            tableClientBanks.Top = 230;
+            tableClientBanks.Top = 320;
             tableClientBanks.Width = 520;
-            tableClientBanks.Height = 360;
+            tableClientBanks.Height = 270;
             tableClientBanks.ReadOnly = true;
             tableClientBanks.AllowUserToAddRows = false;
             tableClientBanks.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
@@ -333,6 +399,57 @@ namespace BankDirectory
             page.Controls.Add(lblInfo);
         }
 
+        private void AddTestData()
+        {
+            banks.Add(new Bank(nextBankId++, "ПриватБанк", "м. Київ, вул. Центральна 1", "Приватна", "Активний", 14.5, 28.0));
+            banks.Add(new Bank(nextBankId++, "Ощадбанк", "м. Харків, просп. Науки 10", "Державна", "Активний", 13.0, 25.0));
+            banks.Add(new Bank(nextBankId++, "Monobank", "м. Київ, вул. Набережно-Хрещатицька 1", "Приватна", "Активний", 15.5, 27.5));
+            banks.Add(new Bank(nextBankId++, "ПУМБ", "м. Дніпро, вул. Європейська 15", "Приватна", "Активний", 14.2, 29.0));
+            banks.Add(new Bank(nextBankId++, "Укргазбанк", "м. Львів, вул. Банківська 7", "Державна", "Активний", 13.8, 26.5));
+            banks.Add(new Bank(nextBankId++, "Альфа-Банк", "м. Одеса, вул. Грецька 20", "Приватна", "Неактивний", 11.0, 31.0));
+            banks.Add(new Bank(nextBankId++, "Кредобанк", "м. Львів, вул. Січових Стрільців 12", "Приватна", "Активний", 12.7, 24.5));
+            banks.Add(new Bank(nextBankId++, "Райффайзен Банк", "м. Київ, вул. Генерала Алмазова 4", "Приватна", "Активний", 12.5, 23.8));
+
+            clients.Add(new Client(nextClientId++, "Петренко Іван Богданович", "+380501112233", "Звичайний"));
+            clients.Add(new Client(nextClientId++, "Коваль Олена Сергіївна", "+380671234567", "Преміум"));
+            clients.Add(new Client(nextClientId++, "Шевченко Андрій Миколайович", "+380931112244", "Бізнес"));
+            clients.Add(new Client(nextClientId++, "Бондар Марія Олександрівна", "+380661234111", "Звичайний"));
+            clients.Add(new Client(nextClientId++, "Мельник Дмитро Вікторович", "+380971112233", "Преміум"));
+            clients.Add(new Client(nextClientId++, "Ткаченко Софія Андріївна", "+380631234567", "Звичайний"));
+            clients.Add(new Client(nextClientId++, "Кравченко Максим Ігорович", "+380991234888", "Бізнес"));
+            clients.Add(new Client(nextClientId++, "Лисенко Анна Володимирівна", "+380681234555", "Преміум"));
+            clients.Add(new Client(nextClientId++, "Мороз Олександр Петрович", "+380501234999", "Звичайний"));
+            clients.Add(new Client(nextClientId++, "Савчук Наталія Романівна", "+380731112222", "Бізнес"));
+            clients.Add(new Client(nextClientId++, "Романенко Владислав Олегович", "+380661119900", "Звичайний"));
+            clients.Add(new Client(nextClientId++, "Гончарук Ірина Василівна", "+380931234000", "Преміум"));
+            clients.Add(new Client(nextClientId++, "Поліщук Артем Сергійович", "+380971234321", "Бізнес"));
+            clients.Add(new Client(nextClientId++, "Даниленко Юлія Ігорівна", "+380631112200", "Звичайний"));
+            clients.Add(new Client(nextClientId++, "Сидоренко Павло Андрійович", "+380501112288", "Преміум"));
+
+            clientBanks.Add(new ClientBank(1, 1));
+            clientBanks.Add(new ClientBank(1, 3));
+            clientBanks.Add(new ClientBank(2, 2));
+            clientBanks.Add(new ClientBank(2, 5));
+            clientBanks.Add(new ClientBank(3, 1));
+            clientBanks.Add(new ClientBank(3, 3));
+            clientBanks.Add(new ClientBank(4, 4));
+            clientBanks.Add(new ClientBank(5, 3));
+            clientBanks.Add(new ClientBank(5, 8));
+            clientBanks.Add(new ClientBank(6, 5));
+            clientBanks.Add(new ClientBank(7, 1));
+            clientBanks.Add(new ClientBank(7, 7));
+            clientBanks.Add(new ClientBank(8, 2));
+            clientBanks.Add(new ClientBank(9, 6));
+            clientBanks.Add(new ClientBank(10, 8));
+            clientBanks.Add(new ClientBank(11, 3));
+            clientBanks.Add(new ClientBank(11, 4));
+            clientBanks.Add(new ClientBank(12, 1));
+            clientBanks.Add(new ClientBank(13, 7));
+            clientBanks.Add(new ClientBank(14, 5));
+            clientBanks.Add(new ClientBank(14, 8));
+            clientBanks.Add(new ClientBank(15, 2));
+            clientBanks.Add(new ClientBank(15, 3));
+        }
         private void CreateBanksTab(TabPage page)
         {
             Label lblName = new Label();
@@ -448,6 +565,68 @@ namespace BankDirectory
             btnClearBank.Click += BtnClearBank_Click;
             page.Controls.Add(btnClearBank);
 
+            Label lblSearch = new Label();
+            lblSearch.Text = "Пошук за назвою:";
+            lblSearch.Left = 520;
+            lblSearch.Top = 25;
+            lblSearch.Width = 130;
+            page.Controls.Add(lblSearch);
+
+            txtBankSearch = new TextBox();
+            txtBankSearch.Left = 660;
+            txtBankSearch.Top = 22;
+            txtBankSearch.Width = 220;
+            page.Controls.Add(txtBankSearch);
+
+            Button btnSearch = new Button();
+            btnSearch.Text = "Пошук";
+            btnSearch.Left = 890;
+            btnSearch.Top = 20;
+            btnSearch.Width = 100;
+            btnSearch.Click += BtnSearchBank_Click;
+            page.Controls.Add(btnSearch);
+
+            Label lblFilter = new Label();
+            lblFilter.Text = "Фільтр статусу:";
+            lblFilter.Left = 520;
+            lblFilter.Top = 60;
+            lblFilter.Width = 130;
+            page.Controls.Add(lblFilter);
+
+            cmbBankFilter = new ComboBox();
+            cmbBankFilter.Left = 660;
+            cmbBankFilter.Top = 57;
+            cmbBankFilter.Width = 220;
+            cmbBankFilter.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbBankFilter.Items.AddRange(new string[] { "Всі", "Активний", "Неактивний" });
+            cmbBankFilter.SelectedIndex = 0;
+            cmbBankFilter.SelectedIndexChanged += CmbBankFilter_SelectedIndexChanged;
+            page.Controls.Add(cmbBankFilter);
+
+            Button btnShowAll = new Button();
+            btnShowAll.Text = "Показати всі";
+            btnShowAll.Left = 890;
+            btnShowAll.Top = 55;
+            btnShowAll.Width = 100;
+            btnShowAll.Click += BtnShowAllBanks_Click;
+            page.Controls.Add(btnShowAll);
+
+            Button btnBestDeposit = new Button();
+            btnBestDeposit.Text = "Найкращий депозит";
+            btnBestDeposit.Left = 520;
+            btnBestDeposit.Top = 100;
+            btnBestDeposit.Width = 170;
+            btnBestDeposit.Click += BtnBestDeposit_Click;
+            page.Controls.Add(btnBestDeposit);
+
+            Button btnBestCredit = new Button();
+            btnBestCredit.Text = "Найкращий кредит";
+            btnBestCredit.Left = 710;
+            btnBestCredit.Top = 100;
+            btnBestCredit.Width = 170;
+            btnBestCredit.Click += BtnBestCredit_Click;
+            page.Controls.Add(btnBestCredit);
+
             tableBanks = new DataGridView();
             tableBanks.Left = 20;
             tableBanks.Top = 310;
@@ -486,6 +665,23 @@ namespace BankDirectory
             tableClients.DataSource = null;
 
             tableClients.DataSource = clients.Select(c => new
+            {
+                Id = c.Id,
+                ПІБ = c.FullName,
+                Телефон = c.Phone,
+                Тип_обслуговування = c.ServiceType
+            }).ToList();
+
+            if (tableClients.Columns["Id"] != null)
+            {
+                tableClients.Columns["Id"].Visible = false;
+            }
+        }
+        private void ShowClientsList(List<Client> list)
+        {
+            tableClients.DataSource = null;
+
+            tableClients.DataSource = list.Select(c => new
             {
                 Id = c.Id,
                 ПІБ = c.FullName,
@@ -717,7 +913,65 @@ namespace BankDirectory
         {
             ClearBankFields();
         }
+        private void BtnSearchBank_Click(object sender, EventArgs e)
+        {
+            string text = txtBankSearch.Text.ToLower();
 
+            List<Bank> result = banks
+                .Where(b => b.Name.ToLower().Contains(text))
+                .ToList();
+
+            ShowBanks(result);
+        }
+
+        private void CmbBankFilter_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            string status = cmbBankFilter.Text;
+
+            if (status == "Всі")
+            {
+                ShowBanks(banks);
+            }
+            else
+            {
+                ShowBanks(banks.Where(b => b.Status == status).ToList());
+            }
+        }
+
+        private void BtnShowAllBanks_Click(object sender, EventArgs e)
+        {
+            txtBankSearch.Clear();
+            cmbBankFilter.SelectedIndex = 0;
+            ShowBanks(banks);
+        }
+
+        private void BtnBestDeposit_Click(object sender, EventArgs e)
+        {
+            if (banks.Count == 0)
+            {
+                MessageBox.Show("Список банків порожній.");
+                return;
+            }
+
+            Bank best = banks.OrderByDescending(b => b.DepositRate).First();
+
+            MessageBox.Show("Найкращий банк для депозиту: " + best.Name +
+                            "\nДепозитна ставка: " + best.DepositRate + "%");
+        }
+
+        private void BtnBestCredit_Click(object sender, EventArgs e)
+        {
+            if (banks.Count == 0)
+            {
+                MessageBox.Show("Список банків порожній.");
+                return;
+            }
+
+            Bank best = banks.OrderBy(b => b.CreditRate).First();
+
+            MessageBox.Show("Найкращий банк для кредиту: " + best.Name +
+                            "\nКредитна ставка: " + best.CreditRate + "%");
+        }
         private void BtnAddClient_Click(object sender, EventArgs e)
         {
             if (!ReadClientFromFields(out Client client))
@@ -841,6 +1095,95 @@ namespace BankDirectory
             ShowClientBanks();
 
             MessageBox.Show("Зв'язок видалено.");
+        }
+
+        private void BtnSearchClientName_Click(object sender, EventArgs e)
+        {
+            string searchText = txtClientSearchName.Text.Trim().ToLower();
+
+            if (searchText == "")
+            {
+                MessageBox.Show("Введіть ПІБ або частину ПІБ для пошуку.");
+                return;
+            }
+
+            List<Client> result = clients
+                .Where(c => c.FullName.ToLower().Contains(searchText))
+                .ToList();
+
+            ShowClientsList(result);
+
+            if (result.Count == 0)
+            {
+                MessageBox.Show("Клієнта з таким ПІБ не знайдено.");
+            }
+        }
+
+        private void BtnSearchClientPhone_Click(object sender, EventArgs e)
+        {
+            string phone = txtClientSearchPhone.Text.Trim();
+
+            if (phone == "")
+            {
+                MessageBox.Show("Введіть номер телефону для пошуку.");
+                return;
+            }
+
+            List<Client> result = clients
+                .Where(c => c.Phone.Contains(phone))
+                .ToList();
+
+            ShowClientsList(result);
+
+            if (result.Count == 0)
+            {
+                MessageBox.Show("Клієнта з таким номером телефону не знайдено.");
+            }
+        }
+
+        private void BtnShowAllClients_Click(object sender, EventArgs e)
+        {
+            txtClientSearchName.Clear();
+            txtClientSearchPhone.Clear();
+
+            ShowClients();
+        }
+
+        private void BtnStatistics_Click(object sender, EventArgs e)
+        {
+            int bankCount = banks.Count;
+            int clientCount = clients.Count;
+            int clientBankCount = clientBanks.Count;
+
+            int activeBanks = banks.Count(b => b.Status == "Активний");
+            int inactiveBanks = banks.Count(b => b.Status == "Неактивний");
+
+            int simpleClients = clients.Count(c => c.ServiceType == "Звичайний");
+            int premiumClients = clients.Count(c => c.ServiceType == "Преміум");
+            int businessClients = clients.Count(c => c.ServiceType == "Бізнес");
+
+            double maxDepositRate = 0;
+            double minCreditRate = 0;
+
+            if (banks.Count > 0)
+            {
+                maxDepositRate = banks.Max(b => b.DepositRate);
+                minCreditRate = banks.Min(b => b.CreditRate);
+            }
+
+            MessageBox.Show(
+                "Статистика програми" +
+                "\n\nКількість банків: " + bankCount +
+                "\nКількість клієнтів: " + clientCount +
+                "\nКількість зв'язків клієнт-банк: " + clientBankCount +
+                "\n\nАктивних банків: " + activeBanks +
+                "\nНеактивних банків: " + inactiveBanks +
+                "\n\nКлієнтів зі звичайним обслуговуванням: " + simpleClients +
+                "\nКлієнтів з преміум-обслуговуванням: " + premiumClients +
+                "\nКлієнтів з бізнес-обслуговуванням: " + businessClients +
+                "\n\nНайвища депозитна ставка: " + maxDepositRate + "%" +
+                "\nНайнижча кредитна ставка: " + minCreditRate + "%"
+            );
         }
         private void TableClients_CellClick(object sender, DataGridViewCellEventArgs e)
         {
