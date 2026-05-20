@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
+using System.IO;
+using System.Text.Json;
 
 
 namespace BankDirectory
@@ -14,6 +16,11 @@ namespace BankDirectory
 
         private int nextBankId = 1;
         private int nextClientId = 1;
+
+        private string fileName = Path.Combine(
+    Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+    "banks_data.json"
+);
 
         private TabControl tabs;
         // Вкладка "Банки"
@@ -49,7 +56,13 @@ namespace BankDirectory
         {
             InitializeComponent();
 
-            AddTestData();
+            LoadData();
+
+            if (banks.Count == 0)
+            {
+                AddTestData();
+                SaveData();
+            }
 
             CreateInterface();
         }
@@ -833,6 +846,46 @@ namespace BankDirectory
             txtClientPhone.Clear();
             cmbServiceType.SelectedIndex = 0;
         }
+        private void SaveData()
+        {
+            StorageData data = new StorageData();
+
+            data.Banks = banks;
+            data.Clients = clients;
+            data.ClientBanks = clientBanks;
+            data.NextBankId = nextBankId;
+            data.NextClientId = nextClientId;
+
+            JsonSerializerOptions options = new JsonSerializerOptions();
+            options.WriteIndented = true;
+
+            string json = JsonSerializer.Serialize(data, options);
+
+            File.WriteAllText(fileName, json);
+        }
+
+        private void LoadData()
+        {
+            if (!File.Exists(fileName))
+            {
+                return;
+            }
+
+            string json = File.ReadAllText(fileName);
+
+            StorageData data = JsonSerializer.Deserialize<StorageData>(json);
+
+            if (data == null)
+            {
+                return;
+            }
+
+            banks = data.Banks;
+            clients = data.Clients;
+            clientBanks = data.ClientBanks;
+            nextBankId = data.NextBankId;
+            nextClientId = data.NextClientId;
+        }
         private void BtnAddBank_Click(object sender, EventArgs e)
         {
             if (!ReadBankFromFields(out Bank bank))
@@ -843,6 +896,7 @@ namespace BankDirectory
             bank.Id = nextBankId++;
             banks.Add(bank);
 
+            SaveData();
             RefreshAll();
             ClearBankFields();
 
@@ -878,6 +932,7 @@ namespace BankDirectory
             oldBank.DepositRate = newBank.DepositRate;
             oldBank.CreditRate = newBank.CreditRate;
 
+            SaveData();
             RefreshAll();
 
             MessageBox.Show("Дані банку змінено.");
@@ -903,6 +958,7 @@ namespace BankDirectory
             banks.Remove(bank);
             clientBanks.RemoveAll(cb => cb.BankId == id);
 
+            SaveData();
             RefreshAll();
             ClearBankFields();
 
@@ -982,6 +1038,7 @@ namespace BankDirectory
             client.Id = nextClientId++;
             clients.Add(client);
 
+            SaveData();
             RefreshAll();
             ClearClientFields();
 
@@ -1014,7 +1071,9 @@ namespace BankDirectory
             oldClient.Phone = newClient.Phone;
             oldClient.ServiceType = newClient.ServiceType;
 
+            SaveData();
             RefreshAll();
+
 
             MessageBox.Show("Дані клієнта змінено.");
         }
@@ -1039,6 +1098,7 @@ namespace BankDirectory
             clients.Remove(client);
             clientBanks.RemoveAll(cb => cb.ClientId == id);
 
+            SaveData();
             RefreshAll();
             ClearClientFields();
 
@@ -1070,6 +1130,7 @@ namespace BankDirectory
 
             clientBanks.Add(new ClientBank(clientId, bankId));
 
+            SaveData();
             ShowClientBanks();
 
             MessageBox.Show("Клієнта прив'язано до банку.");
@@ -1092,6 +1153,7 @@ namespace BankDirectory
 
             clientBanks.RemoveAt(index);
 
+            SaveData();
             ShowClientBanks();
 
             MessageBox.Show("Зв'язок видалено.");
